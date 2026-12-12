@@ -161,9 +161,9 @@ void timeAndDate() {
 	clearScreen();
 
 	time_t now = time(nullptr);
-	char dateTime[26]{};
+	char* dateTime = ctime(&now);
 
-	if (ctime_s(dateTime, sizeof(dateTime), &now) != 0) {
+	if (dateTime == nullptr) {
 		cout << "\nCould not get the current date and time.\n";
 	}
 	else {
