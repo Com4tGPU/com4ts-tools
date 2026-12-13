@@ -22,4 +22,5 @@ Some examples:
 
 ## LICENSE
 
-This repository is protected under the MIT License.
+This repository is protected under the X11 License.
+[License on this repo](https://github.com/Com4tGPU/com4ts-tools/blob/main/LICENSE)
