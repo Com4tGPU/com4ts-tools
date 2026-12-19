@@ -176,6 +176,97 @@ void timeAndDate() {
 	clearScreen();
 }
 
+void cmdrunner() {
+	clearScreen();
+	cout << "what OS are you using? (Windows/Linux/macOS): ";
+	cout << "\n1. Windows";
+	cout << "\n2. Linux";
+	cout << "\n3. macOS";
+	int osChoice;
+	cin >> osChoice;
+
+	if (osChoice == 1) {
+		cout << "choose a command to run (e.g., dir, ipconfig, ping): ";
+		cout << "\n1. dir";
+		cout << "\n2. ipconfig";
+		cout << "\n3. ping";
+		cout << "\n4. pwd";
+		cout << "\n5. ls";
+		cout << "\n6. git and gh commands"
+		cout << "\nEnter your choice: ";
+		powershellchoice{};
+		cin >> powershellchoice;
+
+		if (powershellchoice == 1) {
+			system("dir");
+		}
+		else if (powershellchoice == 2) {
+			system("ipconfig");
+		}
+		else if (powershellchoice == 3) {
+			cout << "\nEnter the address to ping: ";
+			cin.ignore();
+			string address;
+			getline(cin, address);
+			string command = "ping " + address;
+			system(command.c_str());
+		}
+		else if (powershellchoice == 4) {
+			system("pwd");
+		}
+		else if (powershellchoice == 5) {
+			system("ls");
+		}
+		else if (powershellchoice == 6) {
+			cout << "\nEnter a git or gh command to run: ";
+			cin.ignore();
+			string command;
+			getline(cin, command);
+			system(command.c_str());
+		}
+		else {
+			cout << "\nInvalid choice.\n";
+		}
+	}
+	else if (osChoice == 2 || osChoice == 3) {
+		cout << "choose a command to run (e.g., ls, pwd, ping): ";
+		cout << "\n1. ls";
+		cout << "\n2. pwd";
+		cout << "\n3. ping";
+		cout << "\n4. git and gh commands";
+		int linuxchoice{};
+		cin >> linuxchoice;
+
+		if (linuxchoice == 1) {
+			system("ls");
+		}
+		else if (linuxchoice == 2) {
+			system("pwd");
+		}
+		else if (linuxchoice == 3) {
+			cout << "\nEnter the address to ping: ";
+			cin.ignore();
+			string address;
+			getline(cin, address);
+			string command = "ping " + address;
+			system(command.c_str());
+		}
+		else if (linuxchoice == 4) {
+			cout << "\nEnter a git or gh command to run: ";
+			cin.ignore();
+			string command;
+			getline(cin, command);
+			system(command.c_str());
+		}
+		else {
+			cout << "\nInvalid choice.\n";
+		}
+	}
+	else {
+		cout << "\nInvalid choice.\n";
+	}
+}
+
 int main() {
 	int choice;
 	do {
@@ -188,6 +279,7 @@ int main() {
 		cout << "6. Basic calculator\n";
 		cout << "7. Exponent calculator\n";
 		cout << "8. Time and date\n";
+		cout << "9. Command runner\n";
 		cout << "0. Exit\n";
 		cout << "Choose an option: ";
 		cin >> choice;
@@ -201,6 +293,7 @@ int main() {
 		case 6: basicCalculator(); break;
 		case 7: powerCalculator(); break;
 		case 8: timeAndDate(); break;
+		case 9: cmdrunner(); break;
 		case 0: cout << "\ngoodbye!"; break;
 		default: cout << "Invalid choice.\n";
 		}
