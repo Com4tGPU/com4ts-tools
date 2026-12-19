@@ -182,6 +182,7 @@ void cmdrunner() {
 	cout << "\n1. Windows";
 	cout << "\n2. Linux";
 	cout << "\n3. macOS";
+	cout << "\nEnter your choice: ";
 	int osChoice;
 	cin >> osChoice;
 
@@ -234,6 +235,7 @@ void cmdrunner() {
 		cout << "\n2. pwd";
 		cout << "\n3. ping";
 		cout << "\n4. git and gh commands";
+		cout << "\nEnter your choice: ";
 		int linuxchoice{};
 		cin >> linuxchoice;
 
